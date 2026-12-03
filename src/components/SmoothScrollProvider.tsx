@@ -66,9 +66,20 @@ export function SmoothScrollProvider({
 
     const handleAnchorClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement | null;
-      const anchor = target?.closest('a[href^="#"]') as HTMLAnchorElement | null;
+      const anchor = target?.closest("a") as HTMLAnchorElement | null;
       if (!anchor) return;
-      const hash = anchor.getAttribute("href");
+      const href = anchor.getAttribute("href");
+      if (!href) return;
+      const hashIndex = href.indexOf("#");
+      if (hashIndex === -1) return;
+      const pathPart = href.slice(0, hashIndex);
+      if (pathPart && pathPart !== "/" && pathPart !== window.location.pathname) {
+        return;
+      }
+      if (pathPart === "/" && window.location.pathname !== "/") {
+        return;
+      }
+      const hash = href.slice(hashIndex);
       if (!hash || hash === "#") return;
       const destination = document.querySelector(hash);
       if (destination) {

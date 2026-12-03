@@ -1,6 +1,5 @@
 "use client";
 
-import { LanguageProvider } from "@/context/LanguageContext";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { DynamicShaderSurface3D } from "@/components/three/ThreeCanvasWrappers";
 import { Navbar } from "@/components/Navbar";
@@ -19,24 +18,22 @@ interface PortfolioShellProps {
 
 export function PortfolioShell({ repos }: PortfolioShellProps) {
   return (
-    <LanguageProvider>
-      <SmoothScrollProvider>
-        <div className="relative flex min-h-screen flex-col">
-          <DynamicShaderSurface3D />
-          <Navbar />
-          <main id="main-content" className="relative z-10 flex-1">
-            <HeroSection />
-            <ProjectsSection repos={repos} />
-            <ExperienceSection />
-            <SkillsSection />
-            <EducationCertificatesSection />
-            <ContactSection />
-          </main>
-          <div className="relative z-10">
-            <Footer />
-          </div>
+    <SmoothScrollProvider>
+      <div className="relative flex min-h-screen flex-col">
+        <DynamicShaderSurface3D />
+        <Navbar />
+        <main id="main-content" className="relative z-10 flex-1">
+          <HeroSection />
+          <ProjectsSection repos={repos} />
+          <ExperienceSection />
+          <SkillsSection />
+          <EducationCertificatesSection />
+          <ContactSection />
+        </main>
+        <div className="relative z-10">
+          <Footer />
         </div>
-      </SmoothScrollProvider>
-    </LanguageProvider>
+      </div>
+    </SmoothScrollProvider>
   );
 }

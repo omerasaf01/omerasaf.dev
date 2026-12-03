@@ -64,6 +64,7 @@ export interface PortfolioContent {
     projects: string;
     experience: string;
     about: string;
+    books: string;
     contact: string;
     skipToContent: string;
   };
@@ -139,6 +140,7 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
       projects: "Projeler",
       experience: "Deneyim",
       about: "Hakkında",
+      books: "Kitaplık",
       contact: "İletişim",
       skipToContent: "Ana içeriğe atla",
     },
@@ -451,6 +453,7 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
       projects: "Projects",
       experience: "Experience",
       about: "About",
+      books: "Books",
       contact: "Contact",
       skipToContent: "Skip to main content",
     },

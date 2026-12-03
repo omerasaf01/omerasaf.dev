@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { scrollState } from "@/lib/scrollStore";
 
 export function Navbar() {
   const { locale, setLocale, content } = useLanguage();
+  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const progressRef = useRef<HTMLDivElement | null>(null);
 
@@ -14,20 +17,33 @@ export function Navbar() {
     let rafId = 0;
     const syncBar = () => {
       rafId = window.requestAnimationFrame(syncBar);
-      if (progressRef.current) {
-        const p = Math.min(Math.max(scrollState.progress, 0), 1);
-        progressRef.current.style.transform = `scaleX(${p})`;
-      }
+      if (!progressRef.current) return;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const fallbackProgress =
+        docHeight > 0 ? Math.min(Math.max(window.scrollY / docHeight, 0), 1) : 0;
+      const p =
+        pathname === "/"
+          ? Math.min(Math.max(scrollState.progress || fallbackProgress, 0), 1)
+          : fallbackProgress;
+      progressRef.current.style.transform = `scaleX(${p})`;
     };
     rafId = window.requestAnimationFrame(syncBar);
     return () => window.cancelAnimationFrame(rafId);
-  }, []);
+  }, [pathname]);
+
+  const homePrefix = pathname === "/" ? "" : "/";
 
   const navLinks = [
-    { href: "#projects", label: content.nav.projects },
-    { href: "#experience", label: content.nav.experience },
-    { href: "#about", label: content.nav.about },
-    { href: "#contact", label: content.nav.contact },
+    { href: `${homePrefix}#projects`, label: content.nav.projects, isRoute: false },
+    {
+      href: `${homePrefix}#experience`,
+      label: content.nav.experience,
+      isRoute: false,
+    },
+    { href: `${homePrefix}#about`, label: content.nav.about, isRoute: false },
+    { href: "/books", label: content.nav.books, isRoute: true },
+    { href: `${homePrefix}#contact`, label: content.nav.contact, isRoute: false },
   ];
 
   return (
@@ -47,26 +63,34 @@ export function Navbar() {
       </a>
 
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
-        <a
-          href="#hero"
+        <Link
+          href="/"
           className="text-sm font-medium tracking-tight text-[#f4f4f5] transition-opacity hover:opacity-80"
         >
           {content.profile.name}
-        </a>
+        </Link>
 
         <nav
           aria-label="Primary Navigation"
           className="hidden items-center gap-7 md:flex"
         >
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="studio-link text-sm text-[#a1a1aa] transition-colors hover:text-[#f4f4f5]"
-            >
-              {link.label}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const active = link.isRoute && pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className={`studio-link text-sm transition-colors ${
+                  active
+                    ? "font-medium text-[#f4f4f5]"
+                    : "text-[#a1a1aa] hover:text-[#f4f4f5]"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-3">
@@ -123,16 +147,23 @@ export function Navbar() {
           className="border-t border-white/[0.07] bg-[#08080a] px-5 py-4 md:hidden"
         >
           <div className="flex flex-col gap-3">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="py-1 text-sm text-[#d4d4d8] hover:text-[#f4f4f5]"
-              >
-                {link.label}
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const active = link.isRoute && pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`py-1 text-sm ${
+                    active
+                      ? "font-medium text-[#f4f4f5]"
+                      : "text-[#d4d4d8] hover:text-[#f4f4f5]"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </div>
         </nav>
       )}

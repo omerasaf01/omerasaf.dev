@@ -8,5 +8,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    {
+      url: "https://omerasaf.dev/books",
+      lastModified: new Date("2026-12-03T00:00:00Z"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
   ];
 }
