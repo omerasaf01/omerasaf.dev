@@ -61,9 +61,11 @@ export interface PortfolioContent {
     languages: { name: string; level: string }[];
   };
   nav: {
+    home: string;
     projects: string;
     experience: string;
     about: string;
+    apps: string;
     books: string;
     contact: string;
     skipToContent: string;
@@ -137,9 +139,11 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
       ],
     },
     nav: {
+      home: "Ana Sayfa",
       projects: "Projeler",
       experience: "Deneyim",
       about: "Hakkında",
+      apps: "Uygulamalar",
       books: "Kitaplık",
       contact: "İletişim",
       skipToContent: "Ana içeriğe atla",
@@ -450,9 +454,11 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
       ],
     },
     nav: {
+      home: "Home",
       projects: "Projects",
       experience: "Experience",
       about: "About",
+      apps: "Apps",
       books: "Books",
       contact: "Contact",
       skipToContent: "Skip to main content",

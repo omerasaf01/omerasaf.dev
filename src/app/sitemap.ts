@@ -4,9 +4,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: "https://omerasaf.dev",
-      lastModified: new Date("2026-12-03T00:00:00Z"),
+      lastModified: new Date("2026-12-06T00:00:00Z"),
       changeFrequency: "monthly",
       priority: 1,
+    },
+    {
+      url: "https://omerasaf.dev/apps",
+      lastModified: new Date("2026-12-06T00:00:00Z"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: "https://omerasaf.dev/apps/bloxora",
+      lastModified: new Date("2026-12-06T00:00:00Z"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: "https://omerasaf.dev/apps/bloxora/privacy-policy",
+      lastModified: new Date("2026-12-06T00:00:00Z"),
+      changeFrequency: "yearly",
+      priority: 0.6,
     },
     {
       url: "https://omerasaf.dev/books",

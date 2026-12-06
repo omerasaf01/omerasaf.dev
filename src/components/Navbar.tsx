@@ -35,15 +35,18 @@ export function Navbar() {
   const homePrefix = pathname === "/" ? "" : "/";
 
   const navLinks = [
-    { href: `${homePrefix}#projects`, label: content.nav.projects, isRoute: false },
+    { href: "/", label: content.nav.home, isRoute: true, exact: true },
+    { href: `${homePrefix}#projects`, label: content.nav.projects, isRoute: false, exact: false },
     {
       href: `${homePrefix}#experience`,
       label: content.nav.experience,
       isRoute: false,
+      exact: false,
     },
-    { href: `${homePrefix}#about`, label: content.nav.about, isRoute: false },
-    { href: "/books", label: content.nav.books, isRoute: true },
-    { href: `${homePrefix}#contact`, label: content.nav.contact, isRoute: false },
+    { href: `${homePrefix}#about`, label: content.nav.about, isRoute: false, exact: false },
+    { href: "/apps", label: content.nav.apps, isRoute: true, exact: false },
+    { href: "/books", label: content.nav.books, isRoute: true, exact: false },
+    { href: `${homePrefix}#contact`, label: content.nav.contact, isRoute: false, exact: false },
   ];
 
   return (
@@ -75,7 +78,12 @@ export function Navbar() {
           className="hidden items-center gap-7 md:flex"
         >
           {navLinks.map((link) => {
-            const active = link.isRoute && pathname === link.href;
+            const active =
+              link.isRoute &&
+              (link.exact
+                ? pathname === link.href
+                : pathname === link.href ||
+                  pathname.startsWith(`${link.href}/`));
             return (
               <Link
                 key={link.href}
@@ -148,7 +156,12 @@ export function Navbar() {
         >
           <div className="flex flex-col gap-3">
             {navLinks.map((link) => {
-              const active = link.isRoute && pathname === link.href;
+              const active =
+                link.isRoute &&
+                (link.exact
+                  ? pathname === link.href
+                  : pathname === link.href ||
+                    pathname.startsWith(`${link.href}/`));
               return (
                 <Link
                   key={link.href}
