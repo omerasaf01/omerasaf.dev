@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BloxoraDetailClient } from "@/components/BloxoraDetailClient";
+import { AppDetailClient } from "@/components/AppDetailClient";
 
 const SITE_URL = "https://omerasaf.dev";
 
@@ -20,5 +20,5 @@ export const metadata: Metadata = {
 };
 
 export default function BloxoraPage() {
-  return <BloxoraDetailClient />;
+  return <AppDetailClient slug="bloxora" />;
 }

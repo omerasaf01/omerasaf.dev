@@ -20,7 +20,10 @@ export function AppsPageClient() {
           <div className="max-w-2xl border-b border-white/[0.08] pb-8">
             <div className="flex items-center gap-2 font-mono text-xs text-[#a1a1aa]">
               <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{PUBLISHED_APPS.length} APP</span>
+              <span>
+                {PUBLISHED_APPS.length}{" "}
+                {PUBLISHED_APPS.length === 1 ? "APP" : "APPS"}
+              </span>
             </div>
             <h1 className="mt-3 text-4xl font-semibold tracking-tight text-[#f4f4f5] sm:text-5xl">
               {copy.title}

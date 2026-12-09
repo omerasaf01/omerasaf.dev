@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BloxoraPrivacyClient } from "@/components/BloxoraPrivacyClient";
+import { AppPrivacyClient } from "@/components/AppPrivacyClient";
 
 const SITE_URL = "https://omerasaf.dev";
 
@@ -20,5 +20,5 @@ export const metadata: Metadata = {
 };
 
 export default function BloxoraPrivacyPolicyPage() {
-  return <BloxoraPrivacyClient />;
+  return <AppPrivacyClient slug="bloxora" />;
 }

@@ -3,14 +3,18 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { APPS_COPY, PUBLISHED_APPS } from "@/data/apps";
+import { APPS_COPY, getAppBySlug } from "@/data/apps";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
-export function BloxoraDetailClient() {
+interface AppDetailClientProps {
+  slug: string;
+}
+
+export function AppDetailClient({ slug }: AppDetailClientProps) {
   const { locale } = useLanguage();
   const copy = APPS_COPY[locale];
-  const app = PUBLISHED_APPS[0];
+  const app = getAppBySlug(slug);
 
   return (
     <div className="flex min-h-screen flex-col bg-[#08080a] text-[#f4f4f5]">
@@ -45,7 +49,7 @@ export function BloxoraDetailClient() {
 
             <div className="mt-7 flex flex-wrap items-center gap-4">
               <Link
-                href="/apps/bloxora/privacy-policy"
+                href={`/apps/${app.slug}/privacy-policy`}
                 className="inline-flex items-center gap-2 rounded-full bg-[#f4f4f5] px-5 py-2.5 text-sm font-medium text-[#08080a] transition-transform hover:-translate-y-0.5"
               >
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
