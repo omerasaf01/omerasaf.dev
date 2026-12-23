@@ -46,7 +46,7 @@ export function ExperienceSection() {
     <section
       ref={sectionRef}
       id="experience"
-      className="relative border-b border-white/[0.07] px-5 py-24 sm:px-8 sm:py-32"
+      className="relative border-b border-white/[0.07] px-5 py-16 sm:px-8 sm:py-24 lg:py-32"
     >
       <div className="mx-auto max-w-6xl">
         <div className="max-w-xl">
@@ -64,7 +64,7 @@ export function ExperienceSection() {
               key={item.id}
               className="exp-row grid gap-6 py-8 md:grid-cols-12"
             >
-              <div className="md:col-span-4">
+              <div className="min-w-0 md:col-span-4">
                 <div className="font-mono text-xs text-[#a1a1aa]">
                   {item.period} · {item.duration}
                 </div>
@@ -73,7 +73,7 @@ export function ExperienceSection() {
                 </div>
               </div>
 
-              <div className="md:col-span-8">
+              <div className="min-w-0 md:col-span-8">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <h3 className="text-lg font-medium text-[#f4f4f5] sm:text-xl">
                     {item.role}

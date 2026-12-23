@@ -44,7 +44,7 @@ export function SkillsSection() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative border-b border-white/[0.07] px-5 py-24 sm:px-8 sm:py-32"
+      className="relative border-b border-white/[0.07] px-5 py-16 sm:px-8 sm:py-24 lg:py-32"
     >
       <div className="mx-auto max-w-6xl">
         <div className="max-w-xl">
@@ -60,7 +60,7 @@ export function SkillsSection() {
           {skills.groups.map((group) => (
             <article
               key={group.key}
-              className="skill-card rounded-xl border border-white/[0.08] bg-[#111114]/75 p-6"
+              className="skill-card min-w-0 rounded-xl border border-white/[0.08] bg-[#111114]/75 p-5 sm:p-6"
             >
               <h3 className="text-lg font-medium text-[#f4f4f5]">
                 {group.label}

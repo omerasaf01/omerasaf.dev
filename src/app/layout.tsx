@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { safeJsonLd } from "@/lib/security";
 import "./globals.css";
 
 const inter = Inter({
@@ -73,7 +74,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ömer Asaf Karasu — Backend Developer",
     description:
-      ".NET, Clean Architecture, CQRS ve Next.js ile ölçeklenebilir sistemler geliştiren yazılım mühendisi portföyü.",
+      ".NET, Clean Architecture, CQRS, Next.js ve AI odaklı sistemler geliştiren yazılım geliştirici portföyü.",
   },
   robots: {
     index: true,
@@ -169,7 +170,7 @@ export default function RootLayout({
       <body className="min-h-full bg-[#08080a] text-[#f4f4f5] antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
         />
         <LanguageProvider>{children}</LanguageProvider>
       </body>

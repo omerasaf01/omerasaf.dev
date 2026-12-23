@@ -5,7 +5,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        allow: ["/", "/articles", "/llms.txt"],
+        disallow: ["/admin"],
       },
     ],
     sitemap: "https://omerasaf.dev/sitemap.xml",

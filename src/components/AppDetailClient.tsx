@@ -20,7 +20,7 @@ export function AppDetailClient({ slug }: AppDetailClientProps) {
     <div className="flex min-h-screen flex-col bg-[#08080a] text-[#f4f4f5]">
       <Navbar />
 
-      <main id="main-content" className="flex-1 px-5 py-16 sm:px-8 sm:py-24">
+      <main id="main-content" className="flex-1 px-5 py-12 sm:px-8 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <Link
             href="/apps"
@@ -39,7 +39,7 @@ export function AppDetailClient({ slug }: AppDetailClientProps) {
               <span className="text-[#f4f4f5]">{app.status[locale]}</span>
             </div>
 
-            <h1 className="mt-4 text-4xl font-semibold tracking-tight text-[#f4f4f5] sm:text-5xl">
+            <h1 className="mt-4 text-3xl font-semibold tracking-tight text-[#f4f4f5] sm:text-5xl">
               {app.name}
             </h1>
 
@@ -59,20 +59,20 @@ export function AppDetailClient({ slug }: AppDetailClientProps) {
             </div>
           </div>
 
-          <div className="mt-8 grid gap-4 border-b border-white/[0.08] pb-8 font-mono text-xs sm:grid-cols-3">
-            <div>
+          <div className="mt-8 grid grid-cols-1 gap-4 border-b border-white/[0.08] pb-8 font-mono text-xs sm:grid-cols-2 lg:grid-cols-3">
+            <div className="min-w-0">
               <div className="text-[#71717a]">{copy.packageLabel}</div>
-              <div className="mt-1 text-[#f4f4f5]">{app.packageName}</div>
+              <div className="mt-1 break-all text-[#f4f4f5]">{app.packageName}</div>
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="text-[#71717a]">{copy.platformLabel}</div>
               <div className="mt-1 text-[#f4f4f5]">{app.platform}</div>
             </div>
-            <div>
+            <div className="min-w-0 sm:col-span-2 lg:col-span-1">
               <div className="text-[#71717a]">Contact</div>
               <a
                 href={`mailto:${app.contactEmail}`}
-                className="studio-link mt-1 text-[#f4f4f5]"
+                className="studio-link mt-1 break-all text-[#f4f4f5]"
               >
                 {app.contactEmail}
               </a>

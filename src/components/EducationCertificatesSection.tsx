@@ -35,7 +35,7 @@ export function EducationCertificatesSection() {
   return (
     <section
       id="education"
-      className="relative border-b border-white/[0.07] px-5 py-24 sm:px-8 sm:py-32"
+      className="relative border-b border-white/[0.07] px-5 py-16 sm:px-8 sm:py-24 lg:py-32"
     >
       <div className="mx-auto max-w-6xl">
         <h2 className="text-3xl font-semibold tracking-tight text-[#f4f4f5] sm:text-4xl">
@@ -85,7 +85,7 @@ export function EducationCertificatesSection() {
                     className={`rounded-md px-3 py-1 font-mono text-xs transition-colors ${
                       active
                         ? "bg-[#f4f4f5] font-medium text-[#08080a]"
-                        : "text-[#a1a1aa] hover:text-[#f4f4f5]"
+                        : "border border-white/[0.08] text-[#a1a1aa] hover:text-[#f4f4f5]"
                     }`}
                   >
                     {education.filterLabels[category]}
@@ -101,10 +101,10 @@ export function EducationCertificatesSection() {
                 key={cert.id}
                 className="flex flex-col justify-between gap-2 py-3.5 sm:flex-row sm:items-center"
               >
-                <h4 className="text-sm font-medium text-[#f4f4f5]">
+                <h4 className="min-w-0 break-words text-sm font-medium text-[#f4f4f5]">
                   {cert.title}
                 </h4>
-                <div className="flex items-center gap-4 font-mono text-xs text-[#a1a1aa]">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-[#a1a1aa] sm:shrink-0">
                   <span>{cert.issuer}</span>
                   <span className="text-[#71717a]">{cert.date}</span>
                 </div>

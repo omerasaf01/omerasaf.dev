@@ -20,7 +20,7 @@ export function AppPrivacyClient({ slug }: AppPrivacyClientProps) {
     <div className="flex min-h-screen flex-col bg-[#08080a] text-[#f4f4f5]">
       <Navbar />
 
-      <main id="main-content" className="flex-1 px-5 py-16 sm:px-8 sm:py-24">
+      <main id="main-content" className="flex-1 px-5 py-12 sm:px-8 sm:py-20">
         <article className="mx-auto max-w-3xl">
           <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#a1a1aa]">
             <Link
@@ -39,11 +39,11 @@ export function AppPrivacyClient({ slug }: AppPrivacyClientProps) {
             </Link>
           </div>
 
-          <h1 className="mt-6 text-3xl font-semibold tracking-tight text-[#f4f4f5] sm:text-4xl">
+          <h1 className="mt-6 break-words text-2xl font-semibold tracking-tight text-[#f4f4f5] sm:text-4xl">
             {app.name} — Gizlilik Politikası / Privacy Policy
           </h1>
 
-          <div className="mt-6 space-y-1.5 rounded-xl border border-white/[0.08] bg-[#111114]/80 p-5 font-mono text-xs text-[#a1a1aa]">
+          <div className="mt-6 space-y-2 rounded-xl border border-white/[0.08] bg-[#111114]/80 p-4 font-mono text-xs text-[#a1a1aa] sm:p-5">
             <div>
               <span className="text-[#f4f4f5]">
                 Son Güncelleme / Last Updated:
@@ -52,7 +52,7 @@ export function AppPrivacyClient({ slug }: AppPrivacyClientProps) {
             </div>
             <div>
               <span className="text-[#f4f4f5]">Paket Adı / Package:</span>{" "}
-              <code className="rounded bg-white/[0.06] px-1.5 py-0.5 text-[#f4f4f5]">
+              <code className="break-all rounded bg-white/[0.06] px-1.5 py-0.5 text-[#f4f4f5]">
                 {app.packageName}
               </code>
             </div>
@@ -60,7 +60,7 @@ export function AppPrivacyClient({ slug }: AppPrivacyClientProps) {
               <span className="text-[#f4f4f5]">İletişim / Contact:</span>{" "}
               <a
                 href={`mailto:${app.contactEmail}`}
-                className="studio-link text-[#f4f4f5]"
+                className="studio-link break-all text-[#f4f4f5]"
               >
                 {app.contactEmail}
               </a>

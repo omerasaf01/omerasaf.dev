@@ -1,3 +1,5 @@
+import { sanitizeExternalUrl } from "@/lib/security";
+
 export interface GithubRepo {
   id: number;
   name: string;
@@ -217,15 +219,16 @@ const FALLBACK_REPOS: GithubRepo[] = [
 ];
 
 function normalizeRepo(raw: RawGithubRepo): GithubRepo {
-  const cleanHomepage =
-    raw.homepage && raw.homepage.trim().length > 0 ? raw.homepage.trim() : null;
+  const cleanHomepage = sanitizeExternalUrl(raw.homepage);
+  const safeHtmlUrl =
+    sanitizeExternalUrl(raw.html_url) ?? "https://github.com/omerasaf01";
 
   return {
     id: raw.id,
     name: raw.name,
     fullName: raw.full_name,
     description: raw.description,
-    htmlUrl: raw.html_url,
+    htmlUrl: safeHtmlUrl,
     homepage: cleanHomepage,
     language: raw.language,
     stars: raw.stargazers_count,

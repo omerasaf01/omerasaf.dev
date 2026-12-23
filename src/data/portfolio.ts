@@ -63,6 +63,7 @@ export interface PortfolioContent {
   nav: {
     home: string;
     projects: string;
+    articles: string;
     experience: string;
     about: string;
     apps: string;
@@ -126,8 +127,8 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
       name: "Ömer Asaf Karasu",
       role: "Backend Developer",
       tagline:
-        ".NET, Next.js ve ölçeklenebilir çok katmanlı sistemler geliştiren yazılım mühendisi.",
-      bio: "Çok katmanlı backend tasarımından DevOps hatlarına kadar üretim seviyesinde yazılımlar geliştiriyorum. Şu anda Clean Architecture ve CQRS standartlarını uygulayan açık kaynaklı bir e-posta istemcisi üzerinde çalışıyorum.",
+        ".NET, Next.js ve AI tabanlı ölçeklenebilir sistemler geliştiren yazılım geliştirici.",
+      bio: "Çok katmanlı backend tasarımından DevOps hatlarına ve NLP / LLM iş akışlarına kadar üretim seviyesinde yazılımlar geliştiriyorum. Şu anda Clean Architecture ve CQRS standartlarını uygulayan açık kaynaklı bir e-posta istemcisi üzerinde çalışıyorum.",
       location: "Ankara, Türkiye",
       email: "omerasafkarasu06@gmail.com",
       linkedin: "https://www.linkedin.com/in/omerasaf",
@@ -141,6 +142,7 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
     nav: {
       home: "Ana Sayfa",
       projects: "Projeler",
+      articles: "Makaleler",
       experience: "Deneyim",
       about: "Hakkında",
       apps: "Uygulamalar",
@@ -441,8 +443,8 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
       name: "Ömer Asaf Karasu",
       role: "Backend Developer",
       tagline:
-        "Software engineer building .NET systems, Next.js interfaces, and scalable architectures.",
-      bio: "Experienced across the backend stack — from multi-layered system design to DevOps pipelines. Currently developing an open-source email client applying Clean Architecture and CQRS at production standards.",
+        "Software developer building .NET systems, Next.js interfaces, and AI-powered applications.",
+      bio: "Experienced across the backend stack — from multi-layered system design and DevOps pipelines to NLP and LLM workflows. Currently developing an open-source email client applying Clean Architecture and CQRS at production standards.",
       location: "Ankara, Turkey",
       email: "omerasafkarasu06@gmail.com",
       linkedin: "https://www.linkedin.com/in/omerasaf",
@@ -456,6 +458,7 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
     nav: {
       home: "Home",
       projects: "Projects",
+      articles: "Articles",
       experience: "Experience",
       about: "About",
       apps: "Apps",

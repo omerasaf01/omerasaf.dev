@@ -20,7 +20,7 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="relative px-5 py-24 sm:px-8 sm:py-32">
+    <section id="contact" className="relative px-5 py-16 sm:px-8 sm:py-24 lg:py-32">
       <div className="mx-auto max-w-6xl">
         <div className="max-w-xl">
           <h2 className="text-3xl font-semibold tracking-tight text-[#f4f4f5] sm:text-4xl">
@@ -32,13 +32,13 @@ export function ContactSection() {
         </div>
 
         <div className="mt-10 flex flex-col justify-between gap-4 border-y border-white/[0.08] py-7 sm:flex-row sm:items-center">
-          <div>
+          <div className="min-w-0">
             <div className="font-mono text-xs text-[#71717a]">
               {contact.emailLabel}
             </div>
             <a
               href={`mailto:${profile.email}`}
-              className="studio-link mt-1 text-xl font-medium text-[#f4f4f5] sm:text-3xl"
+              className="studio-link mt-1 break-all text-base font-medium text-[#f4f4f5] sm:text-2xl lg:text-3xl"
             >
               {profile.email}
             </a>
@@ -47,7 +47,7 @@ export function ContactSection() {
           <button
             type="button"
             onClick={handleCopyEmail}
-            className="inline-flex w-fit items-center gap-2 rounded-full border border-white/[0.14] px-4 py-2 font-mono text-xs text-[#f4f4f5] transition-colors hover:bg-[#f4f4f5] hover:text-[#08080a]"
+            className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-white/[0.14] px-4 py-2 font-mono text-xs text-[#f4f4f5] transition-colors hover:bg-[#f4f4f5] hover:text-[#08080a]"
           >
             {copied ? (
               <>

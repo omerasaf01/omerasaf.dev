@@ -7,6 +7,7 @@ import { ArrowUpRight, Star } from "lucide-react";
 import { GitHubIcon } from "@/components/SocialIcons";
 import { useLanguage } from "@/context/LanguageContext";
 import type { GithubRepo } from "@/lib/github";
+import { sanitizeExternalUrl } from "@/lib/security";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -131,11 +132,12 @@ export function ProjectsSection({ repos }: ProjectsSectionProps) {
     const langColor = repo.language
       ? LANGUAGE_COLORS[repo.language] ?? "#a1a1aa"
       : "#71717a";
+    const safeHomepage = sanitizeExternalUrl(repo.homepage);
 
     return (
       <article
         key={repo.id}
-        className="group rounded-xl border border-white/[0.08] bg-[#111114]/80 p-6 transition-colors duration-200 hover:border-white/[0.2] hover:bg-[#141418]"
+        className="group min-w-0 overflow-hidden rounded-xl border border-white/[0.08] bg-[#111114]/80 p-5 transition-colors duration-200 hover:border-white/[0.2] hover:bg-[#141418] sm:p-6"
       >
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
@@ -176,11 +178,11 @@ export function ProjectsSection({ repos }: ProjectsSectionProps) {
           </a>
         </div>
 
-        <p className="mt-4 text-sm leading-relaxed text-[#a1a1aa]">
+        <p className="mt-4 break-words text-sm leading-relaxed text-[#a1a1aa]">
           {repo.description ?? projects.noDescription}
         </p>
 
-        {(repo.topics.length > 0 || repo.homepage) && (
+        {(repo.topics.length > 0 || safeHomepage) && (
           <div className="mt-5 flex flex-wrap items-center gap-2">
             {repo.topics.slice(0, 4).map((topic) => (
               <span
@@ -190,9 +192,9 @@ export function ProjectsSection({ repos }: ProjectsSectionProps) {
                 {topic}
               </span>
             ))}
-            {repo.homepage && (
+            {safeHomepage && (
               <a
-                href={repo.homepage}
+                href={safeHomepage}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 rounded border border-white/[0.16] px-2 py-0.5 font-mono text-[11px] text-[#f4f4f5] transition-colors hover:bg-[#f4f4f5] hover:text-[#08080a]"
@@ -211,7 +213,7 @@ export function ProjectsSection({ repos }: ProjectsSectionProps) {
     <section
       ref={sectionRef}
       id="projects"
-      className="relative border-b border-white/[0.07] px-5 py-24 sm:px-8 sm:py-32"
+      className="relative border-b border-white/[0.07] px-5 py-16 sm:px-8 sm:py-24 lg:py-32"
     >
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -238,7 +240,7 @@ export function ProjectsSection({ repos }: ProjectsSectionProps) {
 
         {/* Language filter bar */}
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-y border-white/[0.08] py-3.5">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => setSelectedLang("all")}
@@ -286,10 +288,10 @@ export function ProjectsSection({ repos }: ProjectsSectionProps) {
 
         {/* Dual-column asymmetric parallax grid */}
         <div className="mt-10 grid gap-6 md:grid-cols-2 md:items-start">
-          <div ref={leftColRef} className="space-y-6">
+          <div ref={leftColRef} className="min-w-0 space-y-6">
             {leftRepos.map(renderCard)}
           </div>
-          <div ref={rightColRef} className="space-y-6 md:pt-12">
+          <div ref={rightColRef} className="min-w-0 space-y-6 md:pt-12">
             {rightRepos.map(renderCard)}
           </div>
         </div>

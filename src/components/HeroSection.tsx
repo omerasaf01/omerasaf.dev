@@ -55,7 +55,7 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       id="hero"
-      className="relative flex min-h-[calc(100vh-4rem)] items-center border-b border-white/[0.07] px-5 py-20 sm:px-8"
+      className="relative flex min-h-[calc(100svh-4rem)] items-center border-b border-white/[0.07] px-5 py-14 sm:px-8 sm:py-20"
     >
       <div
         ref={innerRef}
@@ -66,7 +66,7 @@ export function HeroSection() {
             {profile.role} · {profile.location}
           </p>
 
-          <h1 className="hero-fade mt-5 text-[clamp(2.75rem,7vw,5.75rem)] font-semibold tracking-[-0.035em] leading-[0.98] text-[#f4f4f5]">
+          <h1 className="hero-fade mt-5 text-[clamp(2.15rem,7.5vw,5.75rem)] font-semibold tracking-[-0.035em] leading-[0.98] text-[#f4f4f5]">
             {profile.name}
           </h1>
 
@@ -78,7 +78,7 @@ export function HeroSection() {
             {profile.bio}
           </p>
 
-          <div className="hero-fade mt-9 flex flex-wrap items-center gap-6 text-sm">
+          <div className="hero-fade mt-9 flex flex-wrap items-center gap-x-5 gap-y-3.5 text-sm sm:gap-6">
             <a
               href="#projects"
               className="inline-flex items-center gap-2 rounded-full bg-[#f4f4f5] px-5 py-2.5 font-medium text-[#08080a] transition-transform hover:-translate-y-0.5"

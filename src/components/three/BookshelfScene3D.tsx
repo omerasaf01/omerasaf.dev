@@ -349,7 +349,11 @@ export default function BookshelfScene3D({
 
     const updateCameraZ = (w: number, h: number) => {
       const aspect = w / Math.max(h, 1);
-      camera.position.z = aspect < 0.75 ? 13.6 : aspect < 1.15 ? 10.6 : 8.5;
+      const halfFovRad = THREE.MathUtils.degToRad(camera.fov / 2);
+      const fitZ =
+        (SHELF_WIDTH + 0.55) /
+        (2 * Math.tan(halfFovRad) * Math.max(aspect, 0.32));
+      camera.position.z = Math.max(8.5, Math.min(24, fitZ));
     };
     camera.position.set(0, 0.9, 8.5);
     updateCameraZ(initialWidth, initialHeight);
@@ -738,13 +742,13 @@ export default function BookshelfScene3D({
         if (isSelected) {
           animPos.set(
             isDesktop ? -1.25 : 0,
-            dampedCamY - 0.06,
-            camera.position.z - 3.65
+            isDesktop ? dampedCamY - 0.06 : dampedCamY + 0.35,
+            isDesktop ? camera.position.z - 3.65 : camera.position.z - 4.1
           );
           rx = pointerParallax.y * 0.1;
           ry = -Math.PI / 2 + pointerParallax.x * 0.18;
           rz = 0;
-          s = isDesktop ? 1.24 : 1.1;
+          s = isDesktop ? 1.24 : 0.95;
         } else if (isHovered) {
           animPos.set(
             rec.targetPos.x,
@@ -796,7 +800,7 @@ export default function BookshelfScene3D({
     <div
       ref={containerRef}
       aria-label="Interactive 3D Bookshelf"
-      className="fixed inset-0 z-0 h-screen w-screen bg-[radial-gradient(circle_at_50%_35%,#22150d_0%,#110b08_55%,#090605_100%)] select-none"
+      className="fixed inset-0 z-0 h-[100dvh] w-full bg-[radial-gradient(circle_at_50%_35%,#22150d_0%,#110b08_55%,#090605_100%)] select-none"
     />
   );
 }

@@ -15,7 +15,7 @@ export function AppsPageClient() {
     <div className="flex min-h-screen flex-col bg-[#08080a] text-[#f4f4f5]">
       <Navbar />
 
-      <main id="main-content" className="flex-1 px-5 py-16 sm:px-8 sm:py-24">
+      <main id="main-content" className="flex-1 px-5 py-12 sm:px-8 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <div className="max-w-2xl border-b border-white/[0.08] pb-8">
             <div className="flex items-center gap-2 font-mono text-xs text-[#a1a1aa]">
@@ -25,7 +25,7 @@ export function AppsPageClient() {
                 {PUBLISHED_APPS.length === 1 ? "APP" : "APPS"}
               </span>
             </div>
-            <h1 className="mt-3 text-4xl font-semibold tracking-tight text-[#f4f4f5] sm:text-5xl">
+            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#f4f4f5] sm:text-5xl">
               {copy.title}
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-[#a1a1aa] sm:text-base">
@@ -37,11 +37,11 @@ export function AppsPageClient() {
             {PUBLISHED_APPS.map((app) => (
               <article
                 key={app.slug}
-                className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#111114]/80 p-6 transition-colors hover:border-white/[0.2]"
+                className="flex min-w-0 flex-col justify-between rounded-xl border border-white/[0.08] bg-[#111114]/80 p-5 transition-colors hover:border-white/[0.2] sm:p-6"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
-                    <div>
+                    <div className="min-w-0">
                       <h2 className="text-2xl font-medium tracking-tight text-[#f4f4f5]">
                         {app.name}
                       </h2>
@@ -49,7 +49,7 @@ export function AppsPageClient() {
                         {app.category[locale]}
                       </p>
                     </div>
-                    <span className="rounded border border-white/[0.12] px-2.5 py-0.5 font-mono text-[11px] text-[#d4d4d8]">
+                    <span className="shrink-0 rounded border border-white/[0.12] px-2.5 py-0.5 font-mono text-[11px] text-[#d4d4d8]">
                       {app.status[locale]}
                     </span>
                   </div>
@@ -58,16 +58,16 @@ export function AppsPageClient() {
                     {app.tagline[locale]}
                   </p>
 
-                  <div className="mt-5 grid grid-cols-2 gap-4 border-y border-white/[0.08] py-3 font-mono text-xs">
-                    <div>
+                  <div className="mt-5 grid grid-cols-1 gap-3 border-y border-white/[0.08] py-3 font-mono text-xs sm:grid-cols-2 sm:gap-4">
+                    <div className="min-w-0">
                       <div className="text-[10px] text-[#71717a]">
                         {copy.packageLabel}
                       </div>
-                      <div className="mt-0.5 text-[#f4f4f5]">
+                      <div className="mt-0.5 break-all text-[#f4f4f5]">
                         {app.packageName}
                       </div>
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <div className="text-[10px] text-[#71717a]">
                         {copy.platformLabel}
                       </div>

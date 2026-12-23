@@ -138,28 +138,61 @@ export function BookshelfPageClient() {
       {/* Minimal Floating Top Controls */}
       <header
         data-ui-overlay="true"
-        className="fixed top-3 right-3 left-3 z-30 mx-auto max-w-6xl rounded-xl border border-white/[0.1] bg-[#120d0a]/78 px-3.5 py-2.5 backdrop-blur-md sm:px-5"
+        className="fixed top-2.5 right-2.5 left-2.5 z-30 mx-auto max-w-6xl rounded-xl border border-white/[0.1] bg-[#120d0a]/82 px-3 py-2.5 backdrop-blur-md sm:top-3 sm:right-3 sm:left-3 sm:px-5"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-[#d6cec2] transition-colors hover:text-[#f4f4f5]"
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+              <Link
+                href="/"
+                className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs text-[#d6cec2] transition-colors hover:text-[#f4f4f5]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{copy.backToPortfolio}</span>
+              </Link>
+              <span className="text-white/20">/</span>
+              <h1 className="truncate text-sm font-semibold tracking-tight text-[#f4f4f5]">
+                {copy.title}
+              </h1>
+              <span className="hidden font-mono text-[11px] text-[#9c9286] sm:inline">
+                ({filteredBooks.length} {copy.booksCountLabel})
+              </span>
+            </div>
+
+            <div
+              role="group"
+              aria-label="Language switch"
+              className="inline-flex shrink-0 items-center rounded-md border border-white/[0.1] p-0.5 font-mono text-[11px] sm:hidden"
             >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{copy.backToPortfolio}</span>
-            </Link>
-            <span className="text-white/20">/</span>
-            <h1 className="text-sm font-semibold tracking-tight text-[#f4f4f5]">
-              {copy.title}
-            </h1>
-            <span className="hidden font-mono text-[11px] text-[#9c9286] sm:inline">
-              ({filteredBooks.length} {copy.booksCountLabel})
-            </span>
+              <button
+                type="button"
+                onClick={() => setLocale("tr")}
+                aria-pressed={locale === "tr"}
+                className={`rounded px-2 py-0.5 transition-colors ${
+                  locale === "tr"
+                    ? "bg-[#f4f4f5] font-medium text-[#120d0a]"
+                    : "text-[#a69d92] hover:text-[#f4f4f5]"
+                }`}
+              >
+                TR
+              </button>
+              <button
+                type="button"
+                onClick={() => setLocale("en")}
+                aria-pressed={locale === "en"}
+                className={`rounded px-2 py-0.5 transition-colors ${
+                  locale === "en"
+                    ? "bg-[#f4f4f5] font-medium text-[#120d0a]"
+                    : "text-[#a69d92] hover:text-[#f4f4f5]"
+                }`}
+              >
+                EN
+              </button>
+            </div>
           </div>
 
           <div className="flex items-center gap-2.5">
-            <div className="relative w-40 sm:w-56">
+            <div className="relative w-full sm:w-52">
               <Search
                 className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#9c9286]"
                 aria-hidden="true"
@@ -180,7 +213,7 @@ export function BookshelfPageClient() {
             <div
               role="group"
               aria-label="Language switch"
-              className="inline-flex items-center rounded-md border border-white/[0.1] p-0.5 font-mono text-[11px]"
+              className="hidden shrink-0 items-center rounded-md border border-white/[0.1] p-0.5 font-mono text-[11px] sm:inline-flex"
             >
               <button
                 type="button"
@@ -212,7 +245,7 @@ export function BookshelfPageClient() {
 
         <nav
           aria-label="Book categories"
-          className="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-0.5"
+          className="no-scrollbar mt-2 flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:mt-2.5"
         >
           {CATEGORY_ORDER.map((category) => {
             const active = activeCategory === category;
@@ -247,8 +280,8 @@ export function BookshelfPageClient() {
 
       {/* Minimal Floating Bottom Status Pill */}
       {!selectedBook && filteredBooks.length > 0 && (
-        <div className="pointer-events-none fixed right-4 bottom-4 left-4 z-20 flex justify-center">
-          <div className="rounded-full border border-white/[0.1] bg-[#120d0a]/82 px-4 py-1.5 text-center font-mono text-xs text-[#e5dfd5] backdrop-blur-md">
+        <div className="pointer-events-none fixed right-3 bottom-3 left-3 z-20 flex justify-center sm:right-4 sm:bottom-4 sm:left-4">
+          <div className="max-w-full truncate rounded-full border border-white/[0.1] bg-[#120d0a]/82 px-3.5 py-1.5 text-center font-mono text-[11px] text-[#e5dfd5] backdrop-blur-md sm:px-4 sm:text-xs">
             {hoveredBook
               ? `${hoveredBook.title} — ${hoveredBook.author}`
               : copy.scrollExploreHint}
@@ -261,7 +294,7 @@ export function BookshelfPageClient() {
         <aside
           data-ui-overlay="true"
           aria-label={selectedBook.title}
-          className="fixed right-4 bottom-4 left-4 z-30 rounded-xl border border-white/[0.14] bg-[#140f0c]/92 p-5 backdrop-blur-md md:top-28 md:right-8 md:bottom-auto md:left-auto md:w-[350px] md:p-6"
+          className="fixed right-3 bottom-3 left-3 z-30 max-h-[56dvh] overflow-y-auto rounded-xl border border-white/[0.14] bg-[#140f0c]/92 p-4 backdrop-blur-md sm:p-5 md:top-28 md:right-8 md:bottom-auto md:left-auto md:max-h-[calc(100dvh-8.5rem)] md:w-[350px] md:p-6"
         >
           <div className="flex items-start justify-between gap-3">
             <span className="rounded border border-white/[0.12] px-2 py-0.5 font-mono text-[11px] text-[#c8bfb3]">

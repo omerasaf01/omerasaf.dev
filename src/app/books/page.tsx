@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BOOKS } from "@/data/books";
 import { BookshelfPageClient } from "@/components/BookshelfPageClient";
+import { safeJsonLd } from "@/lib/security";
 
 const SITE_URL = "https://omerasaf.dev";
 
@@ -55,7 +56,7 @@ export default function BooksPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(booksJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(booksJsonLd) }}
       />
       <BookshelfPageClient />
     </>
