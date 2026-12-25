@@ -21,7 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: "https://omerasaf.dev/apps",
-      lastModified: new Date("2026-12-09T00:00:00Z"),
+      lastModified: new Date("2026-12-25T00:00:00Z"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -46,6 +46,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {
       url: "https://omerasaf.dev/apps/lexiclash/privacy-policy",
       lastModified: new Date("2026-12-09T00:00:00Z"),
+      changeFrequency: "yearly",
+      priority: 0.6,
+    },
+    {
+      url: "https://omerasaf.dev/apps/dragondoro",
+      lastModified: new Date("2026-12-25T00:00:00Z"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: "https://omerasaf.dev/apps/dragondoro/privacy-policy",
+      lastModified: new Date("2026-12-25T00:00:00Z"),
       changeFrequency: "yearly",
       priority: 0.6,
     },

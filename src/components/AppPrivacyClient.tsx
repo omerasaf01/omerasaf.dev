@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { APPS_COPY, getAppBySlug } from "@/data/apps";
+import { APPS_COPY, getAppBySlug, type PrivacySection } from "@/data/apps";
+import { sanitizeExternalUrl } from "@/lib/security";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
@@ -11,10 +12,73 @@ interface AppPrivacyClientProps {
   slug: string;
 }
 
+function renderPolicySection(sec: PrivacySection) {
+  const safeLinks = (sec.links ?? [])
+    .map((link) => {
+      const href = sanitizeExternalUrl(link.href);
+      return href ? { label: link.label, href } : null;
+    })
+    .filter((item): item is { label: string; href: string } => item !== null);
+
+  return (
+    <div key={sec.heading}>
+      <h3 className="text-base font-medium text-[#f4f4f5]">{sec.heading}</h3>
+      <p className="mt-2 break-words text-sm leading-relaxed text-[#a1a1aa]">
+        {sec.body}
+      </p>
+
+      {sec.bullets && sec.bullets.length > 0 && (
+        <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#a1a1aa]">
+          {sec.bullets.map((bullet) => (
+            <li key={bullet} className="flex items-start gap-2.5">
+              <span
+                aria-hidden="true"
+                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#71717a]"
+              />
+              <span className="break-words">{bullet}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {safeLinks.length > 0 && (
+        <ul className="mt-3 space-y-1.5 text-xs font-mono">
+          {safeLinks.map((link) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="studio-link break-all text-[#d4d4d8] hover:text-[#f4f4f5]"
+              >
+                <span>{link.label}</span>
+                <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 export function AppPrivacyClient({ slug }: AppPrivacyClientProps) {
   const { locale } = useLanguage();
   const copy = APPS_COPY[locale];
   const app = getAppBySlug(slug);
+
+  const policyBlocks = [
+    {
+      title: "Türkçe",
+      sections: app.privacySections.tr,
+      withDivider: true,
+    },
+    {
+      title: "English",
+      sections: app.privacySections.en,
+      withDivider: false,
+    },
+  ];
 
   return (
     <div className="flex min-h-screen flex-col bg-[#08080a] text-[#f4f4f5]">
@@ -67,41 +131,19 @@ export function AppPrivacyClient({ slug }: AppPrivacyClientProps) {
             </div>
           </div>
 
-          {/* Turkish Section */}
-          <section className="mt-12 space-y-6 border-b border-white/[0.08] pb-12">
-            <h2 className="border-b border-white/[0.08] pb-2 text-2xl font-semibold text-[#f4f4f5]">
-              Türkçe
-            </h2>
-
-            {app.privacySections.tr.map((sec) => (
-              <div key={sec.heading}>
-                <h3 className="text-base font-medium text-[#f4f4f5]">
-                  {sec.heading}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#a1a1aa]">
-                  {sec.body}
-                </p>
-              </div>
-            ))}
-          </section>
-
-          {/* English Section */}
-          <section className="mt-12 space-y-6">
-            <h2 className="border-b border-white/[0.08] pb-2 text-2xl font-semibold text-[#f4f4f5]">
-              English
-            </h2>
-
-            {app.privacySections.en.map((sec) => (
-              <div key={sec.heading}>
-                <h3 className="text-base font-medium text-[#f4f4f5]">
-                  {sec.heading}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#a1a1aa]">
-                  {sec.body}
-                </p>
-              </div>
-            ))}
-          </section>
+          {policyBlocks.map((block) => (
+            <section
+              key={block.title}
+              className={`mt-12 space-y-6 ${
+                block.withDivider ? "border-b border-white/[0.08] pb-12" : ""
+              }`}
+            >
+              <h2 className="border-b border-white/[0.08] pb-2 text-2xl font-semibold text-[#f4f4f5]">
+                {block.title}
+              </h2>
+              {block.sections.map(renderPolicySection)}
+            </section>
+          ))}
         </article>
       </main>
 
